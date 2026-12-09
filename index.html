@@ -1,39 +1,815 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mehrdad Mohajerpour — Senior Software Engineer</title>
+<meta name="description" content="Senior Software Engineer across frontend, backend and mobile — React, Laravel, WordPress, Flutter, Android and iOS. 10+ years shipping products." />
+<meta name="author" content="Mehrdad Mohajerpour" />
+<meta property="og:title" content="Mehrdad Mohajerpour — Senior Software Engineer" />
+<meta property="og:description" content="Frontend · Backend · Mobile. React · Laravel · WordPress · Flutter · iOS. Shipped 20+ products. Building software that feels inevitable." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0b0f19" />
+<link rel="icon" type="image/svg+xml" href="site-assets/img/favicon.svg" />
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+<!-- Mark JS as available before first paint. Reveal animations only hide content
+     when the observer can actually bring it back, so the page stays readable if
+     scripts or IntersectionObserver are unavailable. -->
+<script>document.documentElement.classList.add('js');</script>
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-<!--  <base href="/">-->
-  <base href="/">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Mehrdad Mohajerpour Portfolio">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Mehrdad Mohajerpour Portfolio">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Mehrdad Mohajerpour Portfolio</title>
-  <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="site-assets/css/styles.css" />
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+
+<!-- ─────────────────────  AMBIENT BACKDROP  ───────────────────── -->
+<div class="bg" aria-hidden="true">
+  <div class="bg__grid"></div>
+  <div class="bg__orb bg__orb--1"></div>
+  <div class="bg__orb bg__orb--2"></div>
+  <div class="bg__orb bg__orb--3"></div>
+  <div class="bg__noise"></div>
+</div>
+
+<!-- ─────────────────────  NAVIGATION  ───────────────────── -->
+<header class="nav" id="nav">
+  <a href="#home" class="nav__logo" aria-label="Mehrdad Mohajerpour — home">
+    <span class="nav__logo-mark">MM</span>
+    <span class="nav__logo-text">mehrdad<span class="dot">.</span>dev</span>
+  </a>
+
+  <nav class="nav__links" id="navLinks" aria-label="Primary">
+    <a href="#about" class="nav__link">About</a>
+    <a href="#experience" class="nav__link">Experience</a>
+    <a href="#work" class="nav__link">Work</a>
+    <a href="#stack" class="nav__link">Stack</a>
+  </nav>
+
+  <div class="nav__actions">
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme" aria-pressed="false">
+      <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg>
+      <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11Z"/></svg>
+    </button>
+    <a href="#contact" class="btn btn--primary btn--sm nav__hire">Hire me</a>
+    <button class="icon-btn nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ─────────────────────  HERO  ───────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero__inner container">
+      <div class="hero__copy">
+        <div class="pill reveal">
+          <span class="pill__dot"></span>
+          Open to Senior &amp; Lead Software Engineering roles
+        </div>
+
+        <h1 class="hero__title reveal">
+          <span class="hero__title-line">Building software</span>
+          <span class="hero__title-line">products that feel</span>
+          <span class="hero__title-line hero__title-accent" data-text="inevitable.">inevitable<span class="accent-dot">.</span></span>
+        </h1>
+
+        <p class="hero__lead reveal">
+          I'm <strong>Mehrdad Mohajerpour</strong> — a Senior Software Engineer working
+          across frontend, backend and mobile, with <strong>10+ years</strong> shipping
+          Android, iOS, Flutter and Unity products. I take ideas from first sketch to
+          millions of installs, with clean architecture and code quality you can actually
+          build on.
+        </p>
+
+        <div class="hero__cta reveal">
+          <a href="#work" class="btn btn--primary" data-magnetic>
+            <span>Explore the work</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#experience" class="btn btn--ghost" data-magnetic>
+            <span>View experience</span>
+          </a>
+        </div>
+
+        <ul class="hero__stats reveal">
+          <li><span class="stat__num" data-count="10" data-suffix="+">0</span><span class="stat__label">Years shipping</span></li>
+          <li><span class="stat__num" data-count="20" data-suffix="+">0</span><span class="stat__label">Products shipped</span></li>
+          <li><span class="stat__num" data-count="6" data-suffix="">0</span><span class="stat__label">Apps on stores</span></li>
+        </ul>
+      </div>
+
+      <!-- 3D tilt card -->
+      <div class="hero__visual reveal" aria-hidden="true">
+        <div class="tilt-stage" id="heroStage">
+          <div class="hero-stack" id="heroCard">
+            <div class="hero-stack__layer hero-stack__layer--back"></div>
+            <div class="hero-stack__layer hero-stack__layer--mid"></div>
+            <div class="hero-stack__card">
+              <div class="sc__top">
+                <div class="sc__brand">
+                  <span class="sc__avatar">MM</span>
+                  <div>
+                    <p class="sc__name">Mehrdad Mohajerpour</p>
+                    <p class="sc__role">Senior Software Engineer</p>
+                  </div>
+                </div>
+                <span class="sc__badge">Available</span>
+              </div>
+
+              <div class="sc__chips">
+                <span>Kotlin</span><span>Swift</span><span>Flutter</span><span>React</span><span>Laravel</span><span>WordPress</span><span>Unity</span><span>Clean Arch</span>
+              </div>
+
+              <div class="sc__graph">
+                <div class="sc__bars">
+                  <i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:46%"></i>
+                  <i style="--h:64%"></i><i style="--h:58%"></i><i style="--h:78%"></i>
+                  <i style="--h:72%"></i><i style="--h:90%"></i><i style="--h:84%"></i>
+                  <i style="--h:100%"></i>
+                </div>
+                <div class="sc__graph-meta">
+                  <span>Product velocity</span>
+                  <strong>+142%</strong>
+                </div>
+              </div>
+
+              <div class="sc__rows">
+                <div class="sc__row"><span class="dot dot--g"></span> Bit24 — Team Lead <em>Now</em></div>
+                <div class="sc__row"><span class="dot dot--b"></span> WikiQ — Tech Lead <em>2022–25</em></div>
+                <div class="sc__row"><span class="dot dot--o"></span> Turpal — Flutter <em>Dubai</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-chip float-chip--1">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>
+          <span>Android</span>
+        </div>
+        <div class="float-chip float-chip--2">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg>
+          <span>Flutter</span>
+        </div>
+        <div class="float-chip float-chip--3">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg>
+          <span>Unity</span>
+        </div>
+        <div class="float-chip float-chip--4">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>
+          <span>React</span>
+        </div>
+        <div class="float-chip float-chip--5">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>
+          <span>Next.js</span>
+        </div>
+        <div class="float-chip float-chip--6">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+          <span>iOS</span>
+        </div>
+        <div class="float-chip float-chip--7">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg>
+          <span>WordPress</span>
+        </div>
+        <div class="float-chip float-chip--8">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"/></svg>
+          <span>Laravel</span>
+        </div>
+        <div class="float-chip float-chip--9">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .79-.025 1.35-.102V9.142zM21.314 6.06v9.098c0 3.134-.229 4.638-.917 5.937-.637 1.249-1.478 2.039-3.211 2.905l-3.644-1.733c1.733-.815 2.574-1.53 3.109-2.625.561-1.121.739-2.421.739-5.835V6.059h3.924zM17.39.021h3.924v4.026H17.39z"/></svg>
+          <span>Django</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" class="hero__scroll" aria-label="Scroll to about">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ─────────────────────  LOGO / TRUST STRIP  ─────────────────────
+       Seamless ribbon. The track repeats the same group many times; because every
+       group is byte-identical, sliding by exactly half the track (an even number of
+       groups) lands on an identical copy — no visible seam. The group count is high
+       enough that the track is well over 2x the widest viewport, so the window is
+       never showing blank space mid-cycle. -->
+  <section class="marquee-wrap" aria-label="Companies worked with">
+    <div class="marquee">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span class="marquee__item">Bit24</span><span class="marquee__item">WikiQ</span><span class="marquee__item">Turpal Dreamdays</span><span class="marquee__item">Faramaham</span><span class="marquee__item">Faradata</span><span class="marquee__item">Farahang</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item">Bit24</span><span class="marquee__item">WikiQ</span><span class="marquee__item">Turpal Dreamdays</span><span class="marquee__item">Faramaham</span><span class="marquee__item">Faradata</span><span class="marquee__item">Farahang</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item">Bit24</span><span class="marquee__item">WikiQ</span><span class="marquee__item">Turpal Dreamdays</span><span class="marquee__item">Faramaham</span><span class="marquee__item">Faradata</span><span class="marquee__item">Farahang</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item">Bit24</span><span class="marquee__item">WikiQ</span><span class="marquee__item">Turpal Dreamdays</span><span class="marquee__item">Faramaham</span><span class="marquee__item">Faradata</span><span class="marquee__item">Farahang</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item">Bit24</span><span class="marquee__item">WikiQ</span><span class="marquee__item">Turpal Dreamdays</span><span class="marquee__item">Faramaham</span><span class="marquee__item">Faradata</span><span class="marquee__item">Farahang</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item">Bit24</span><span class="marquee__item">WikiQ</span><span class="marquee__item">Turpal Dreamdays</span><span class="marquee__item">Faramaham</span><span class="marquee__item">Faradata</span><span class="marquee__item">Farahang</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item">Bit24</span><span class="marquee__item">WikiQ</span><span class="marquee__item">Turpal Dreamdays</span><span class="marquee__item">Faramaham</span><span class="marquee__item">Faradata</span><span class="marquee__item">Farahang</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item">Bit24</span><span class="marquee__item">WikiQ</span><span class="marquee__item">Turpal Dreamdays</span><span class="marquee__item">Faramaham</span><span class="marquee__item">Faradata</span><span class="marquee__item">Farahang</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────  ABOUT  ───────────────────── -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i></i>About</span>
+        <h2 class="section-title">Engineer's mind.<br>Teacher's clarity. <span class="grad-text">Product owner's instinct.</span></h2>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__text reveal">
+          <p class="about__lead">
+            I've spent more than a decade turning ambiguous product ideas into software
+            people actually keep using — and I still care as much about the code review
+            as the launch.
+          </p>
+          <p>
+            My work spans <strong>frontend interfaces</strong> in React and Next.js,
+            <strong>backend services</strong> in Laravel, Django and WordPress, and
+            <strong>mobile apps</strong> in Android, iOS, Flutter and Unity — with a bias
+            toward clean architecture, dependency injection and testable, scalable
+            foundations. I've led engineering teams, mentored engineers, and shipped
+            everything from real-estate platforms to music players, e-commerce and games.
+          </p>
+          <p>
+            A background in teaching (a Master's and PhD in Applied Linguistics)
+            means I lead with clarity — translating hard technical trade-offs into
+            language stakeholders genuinely understand.
+          </p>
+          <div class="about__chips">
+            <span class="chip">Clean Architecture</span>
+            <span class="chip">Team Leadership</span>
+            <span class="chip">MVVM / MVP</span>
+            <span class="chip">CI-minded delivery</span>
+            <span class="chip">Performance</span>
+            <span class="chip">Mentorship</span>
+          </div>
+        </div>
+
+        <div class="about__cards reveal">
+          <article class="mini-card" data-tilt>
+            <div class="mini-card__icon">🎯</div>
+            <h3>Product-first</h3>
+            <p>Engineering decisions measured against real user outcomes, not ticket counts.</p>
+          </article>
+          <article class="mini-card" data-tilt>
+            <div class="mini-card__icon">🧱</div>
+            <h3>Built to scale</h3>
+            <p>Feature-by-package, DI, and clean boundaries that survive team growth.</p>
+          </article>
+          <article class="mini-card" data-tilt>
+            <div class="mini-card__icon">🧑‍🏫</div>
+            <h3>Leads well</h3>
+            <p>Years of teaching turn into code reviews and mentoring people remember.</p>
+          </article>
+          <article class="mini-card" data-tilt>
+            <div class="mini-card__icon">⚡</div>
+            <h3>Ships fast</h3>
+            <p>From prototype to store release across Android, iOS and Play services.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────  EXPERIENCE  ───────────────────── -->
+  <section class="section experience" id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i></i>Experience</span>
+        <h2 class="section-title">A track record across <span class="grad-text">startups and scale.</span></h2>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <div class="timeline__marker"><span></span></div>
+          <div class="timeline__body">
+            <div class="tl__meta">
+              <span class="tl__when">Oct 2025 — Present</span>
+              <span class="tl__tag tl__tag--live">Now</span>
+            </div>
+            <h3 class="tl__role">Mobile Team Lead &amp; Software Engineer</h3>
+            <p class="tl__org">Bit24 · Full-time</p>
+            <p class="tl__desc">
+              Leading the mobile engineering effort — establishing architecture standards,
+              delivery rhythm and code quality practices across the product.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline__item reveal">
+          <div class="timeline__marker"><span></span></div>
+          <div class="timeline__body">
+            <div class="tl__meta"><span class="tl__when">Dec 2022 — May 2025</span></div>
+            <h3 class="tl__role">Technical Team Lead — Senior Mobile Application Developer</h3>
+            <p class="tl__org">WikiQ · Full-time</p>
+            <p class="tl__desc">
+              Technical lead on a Flutter-led product suite. Shipped the WikiQ app across
+              Google Play, Café Bazaar and Myket, and delivered multiple commercial
+              Flutter templates.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline__item reveal">
+          <div class="timeline__marker"><span></span></div>
+          <div class="timeline__body">
+            <div class="tl__meta"><span class="tl__when">Jan 2021 — Nov 2022</span></div>
+            <h3 class="tl__role">Senior Flutter Developer</h3>
+            <p class="tl__org">Turpal — Dreamdays · Dubai (Remote)</p>
+            <p class="tl__desc">
+              Built <em>Turpal</em>, an intelligent travel companion, end-to-end in Flutter
+              and released it on Google Play and the App Store.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline__item reveal">
+          <div class="timeline__marker"><span></span></div>
+          <div class="timeline__body">
+            <div class="tl__meta"><span class="tl__when">Jan 2016 — 2022</span></div>
+            <h3 class="tl__role">Senior Android, Flutter &amp; Unity Developer · Head of Mobile</h3>
+            <p class="tl__org">Faradata — Faramaham · Mashhad</p>
+            <p class="tl__desc">
+              Headed mobile development. Built a real-estate Android application in Flutter
+              and a portfolio of apps published to Google Play and Iranian app stores.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline__item reveal">
+          <div class="timeline__marker"><span></span></div>
+          <div class="timeline__body">
+            <div class="tl__meta"><span class="tl__when">Jan 2012 — Jan 2016</span></div>
+            <h3 class="tl__role">Senior Android Developer</h3>
+            <p class="tl__org">Farahang Advertising Agency · Mashhad</p>
+            <p class="tl__desc">
+              Developed Telegram-based applications for local markets, later published to
+              Google Play and partner stores, tuned to client needs.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline__item reveal">
+          <div class="timeline__marker"><span></span></div>
+          <div class="timeline__body">
+            <div class="tl__meta"><span class="tl__when">Feb 2010 — Dec 2011</span></div>
+            <h3 class="tl__role">Android Developer</h3>
+            <p class="tl__org">Startup Project · Mashhad</p>
+            <p class="tl__desc">
+              Where it began — building Android apps in a small, fast-moving startup team.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="edu-cert">
+        <div class="edu-cert__col reveal">
+          <h3 class="sub-head">Education</h3>
+          <div class="edu-card">
+            <span class="edu-card__deg">Ph.D.</span>
+            <p class="edu-card__field">Teaching English as a Second or Foreign Language</p>
+            <p class="edu-card__where">Islamic Azad University, Torbat Heydarieh · 2016–2023</p>
+          </div>
+          <div class="edu-card">
+            <span class="edu-card__deg">M.A.</span>
+            <p class="edu-card__field">Teaching English as a Second or Foreign Language</p>
+            <p class="edu-card__where">Ferdowsi University, Mashhad · 2013–2015</p>
+          </div>
+          <div class="edu-card">
+            <span class="edu-card__deg">B.Sc.</span>
+            <p class="edu-card__field">Software Engineering</p>
+            <p class="edu-card__where">Islamic Azad University, Mashhad · 2008–2012</p>
+          </div>
+        </div>
+
+        <div class="edu-cert__col reveal">
+          <h3 class="sub-head">Certifications</h3>
+          <div class="cert-card">
+            <span class="cert-card__mark">✦</span>
+            <div>
+              <p class="cert-card__name">ATC Android Certified Application Developer</p>
+              <p class="cert-card__meta">Association of Talent Certification</p>
+            </div>
+          </div>
+          <div class="cert-card">
+            <span class="cert-card__mark">✦</span>
+            <div>
+              <p class="cert-card__name">Android Teaching Certificate</p>
+              <p class="cert-card__meta">Approved by the Ministry of Science &amp; Technology</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────  WORK  ───────────────────── -->
+  <section class="section work" id="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i></i>Selected work</span>
+        <h2 class="section-title">Things I've shipped, <span class="grad-text">on purpose.</span></h2>
+        <p class="section-sub">A living library of apps, templates and games — from travel AI to e-commerce, keyboards and 2D games.</p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Filter projects by technology">
+        <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="flutter" aria-pressed="false">Flutter</button>
+        <button class="filter" data-filter="android" aria-pressed="false">Android</button>
+        <button class="filter" data-filter="frontend" aria-pressed="false">Frontend</button>
+        <button class="filter" data-filter="backend" aria-pressed="false">Backend</button>
+        <button class="filter" data-filter="game" aria-pressed="false">Unity / Games</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+        <a class="project" data-cat="android" href="https://play.google.com/store/apps/details?id=app.themuuv.twa" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#facc15;--c2:#f59e0b">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 15.4v-1.2c0-.46.14-.9.4-1.27l2.1-2.9A2.5 2.5 0 0 1 8.4 8.9h7.2a2.5 2.5 0 0 1 2 1.03l2.1 2.9c.26.37.4.81.4 1.27v1.2"/><path d="M3.6 15.4h16.8"/><circle cx="7.6" cy="17.4" r="1.8"/><circle cx="16.4" cy="17.4" r="1.8"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Muuv</h3>
+          <p class="project__desc">Ride-hailing app for Lagos, London and the UK — upfront fares and live driver tracking.</p>
+          <ul class="project__tags"><li>Android</li><li>Travel</li></ul>
+          <div class="project__links"><span>Google Play</span></div>
+        </a>
+
+                <a class="project" data-cat="android" href="https://play.google.com/store/apps/details?id=com.downtown.app" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#38bdf8;--c2:#6366f1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Downtown</h3>
+          <p class="project__desc">Social map of what is happening around you right now — concerts, pop-ups and plans, live.</p>
+          <ul class="project__tags"><li>Android</li><li>Social</li></ul>
+          <div class="project__links"><span>Google Play</span></div>
+        </a>
+
+                <a class="project" data-cat="android" href="https://play.google.com/store/apps/details?id=com.momentsapp" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#f9a8d4;--c2:#c084fc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2a2 2 0 0 0 1.6-.8l.6-.8A2 2 0 0 1 11.5 3.6h1a2 2 0 0 1 1.6.8l.6.8a2 2 0 0 0 1.6.8h1.2A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z"/><circle cx="12" cy="12.3" r="3.1"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Moments</h3>
+          <p class="project__desc">Private social app for photos, stories and chat, shared only with the people you choose.</p>
+          <ul class="project__tags"><li>Android</li><li>Social</li></ul>
+          <div class="project__links"><span>Google Play</span></div>
+        </a>
+
+                <a class="project" data-cat="android" href="https://play.google.com/store/apps/details?id=com.shortcutnews" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#fca5a5;--c2:#f43f5e">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 2.6 5 13.6h5.4L8.7 21.4l9.7-11.4h-5.4l1.6-7.4Z"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Shortcut News</h3>
+          <p class="project__desc">Local, national and world news condensed into short, readable summaries.</p>
+          <ul class="project__tags"><li>Android</li><li>News</li></ul>
+          <div class="project__links"><span>Google Play</span></div>
+        </a>
+
+
+        <a class="project" data-cat="flutter android" href="https://cafebazaar.ir/app/com.tizpa.wikiq?l=en" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#7c5cff;--c2:#4f9bff">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5C4 5.1 7.6 4 12 4s8 1.1 8 2.5-3.6 2.5-8 2.5-8-1.1-8-2.5Z"/><path d="M4 6.5v5C4 12.9 7.6 14 12 14s8-1.1 8-2.5v-5"/><path d="M4 11.5v5C4 17.9 7.6 19 12 19s8-1.1 8-2.5v-5"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">WikiQ</h3>
+          <p class="project__desc">Knowledge &amp; Q&amp;A app built in Flutter, shipped across Play Store, Café Bazaar and Myket under my technical lead.</p>
+          <ul class="project__tags"><li>Flutter</li><li>Dart</li><li>Android</li><li>Tech Lead</li></ul>
+          <div class="project__links">
+            <span>Café Bazaar</span>
+          </div>
+        </a>
+
+        <a class="project" data-cat="flutter android frontend backend" href="https://www.turpal.com/" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#22d3ee;--c2:#3b82f6">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Turpal</h3>
+          <p class="project__desc">Intelligent travel companion for smart travellers — Flutter, released on Android &amp; iOS.</p>
+          <ul class="project__tags"><li>Flutter</li><li>Android</li><li>iOS</li><li>Web</li><li>Backend</li></ul>
+          <div class="project__links"><span>Website</span></div>
+        </a>
+
+        <a class="project" data-cat="flutter" href="https://codecanyon.net/item/commerce-app-flutter-ecommerce-template/40117059" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#a78bfa;--c2:#818cf8">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h2l2.2 10.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Commerce App</h3>
+          <p class="project__desc">Flutter e-commerce template with a conversion-focused storefront and checkout flow.</p>
+          <ul class="project__tags"><li>Flutter</li><li>E-commerce</li></ul>
+          <div class="project__links"><span>CodeCanyon</span></div>
+        </a>
+
+        <a class="project" data-cat="flutter frontend backend" href="https://codecanyon.net/item/harmonia-flutter-music-streaming-app-with-nestjs-backend-and-nextjs-admin-panel/65547807" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#34d399;--c2:#10b981">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Harmonia</h3>
+          <p class="project__desc">Flutter music streaming app with a NestJS backend and a Next.js admin panel.</p>
+          <ul class="project__tags"><li>Flutter</li><li>Audio</li><li>NestJS Backend</li><li>Next.js Admin Panel</li></ul>
+          <div class="project__links"><span>CodeCanyon</span></div>
+        </a>
+
+        <a class="project" data-cat="android" href="https://cafebazaar.ir/app/com.faradata.colang?l=en" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#60a5fa;--c2:#3b82f6">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">CoLang</h3>
+          <p class="project__desc">Language-learning app on Android, built in Java.</p>
+          <ul class="project__tags"><li>Java</li><li>Android</li></ul>
+          <div class="project__links"><span>Café Bazaar</span></div>
+        </a>
+
+        <a class="project" data-cat="android" href="https://cafebazaar.ir/app/com.faradata.inShapeApp?l=en" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#2dd4bf;--c2:#14b8a6">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 6.6a5 5 0 0 0-7.1 0L12 8.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 22l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">inShape</h3>
+          <p class="project__desc">Fitness &amp; health tracking app built in Kotlin.</p>
+          <ul class="project__tags"><li>Kotlin</li><li>Android</li></ul>
+          <div class="project__links"><span>Café Bazaar</span></div>
+        </a>
+
+        <a class="project" data-cat="android frontend backend" href="https://en.khabarfoori.com/" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#fb923c;--c2:#f59e0b">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v14H5a1 1 0 0 1-1-1V5Z"/><path d="M15 9h4a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4"/><path d="M7 9h5M7 12h5M7 15h3"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Khabar Foori</h3>
+          <p class="project__desc">Breaking-news reader for Android in Java &amp; Kotlin.</p>
+          <ul class="project__tags"><li>Kotlin</li><li>Java</li><li>Web</li><li>Backend</li></ul>
+          <div class="project__links"><span>Website</span></div>
+        </a>
+
+        <a class="project" data-cat="flutter" href="https://cafebazaar.ir/app/com.faramaham.gamandisheh?l=en" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#818cf8;--c2:#6366f1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/><path d="M8 8h8M8 11h5"/><path d="m9 15 2 2 4-4"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Gam Andisheh</h3>
+          <p class="project__desc">E-commerce platform for learning courses.</p>
+          <ul class="project__tags"><li>Flutter</li><li>E-commerce</li></ul>
+          <div class="project__links"><span>Café Bazaar</span></div>
+        </a>
+
+        <a class="project" data-cat="flutter" href="https://cafebazaar.ir/app/com.faramaham.berenjestan?l=en" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#fde68a;--c2:#fbbf24">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8"/><path d="M12 9c0-3.3 2.7-6 6-6 0 3.3-2.7 6-6 6Z"/><path d="M12 13c0-3.3-2.7-6-6-6 0 3.3 2.7 6 6 6Z"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Berenjestan</h3>
+          <p class="project__desc">Rice e-commerce app for the Iranian market.</p>
+          <ul class="project__tags"><li>Flutter</li><li>E-commerce</li></ul>
+          <div class="project__links"><span>Café Bazaar</span></div>
+        </a>
+
+        <a class="project" data-cat="flutter" href="https://cafebazaar.ir/app/com.faramaham.najarplus?l=en" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#fdba74;--c2:#fb923c">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 7 3-3 3 3-3 3"/><path d="M17 7 6.5 17.5 3 21l.5-3.5L14 7"/><path d="m8 16 1.5 1.5"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Carpenter App</h3>
+          <p class="project__desc">Carpentry services marketplace built in Flutter.</p>
+          <ul class="project__tags"><li>Flutter</li><li>Marketplace</li></ul>
+          <div class="project__links"><span>Café Bazaar</span></div>
+        </a>
+
+        <a class="project project--game" data-cat="game" href="https://cafebazaar.ir/app/com.faramaham.ghooltashan?l=en" target="_blank" rel="noopener">
+          <div class="project__glow"></div>
+          <div class="project__top">
+            <div class="project__icon" style="--c1:#a3e635;--c2:#65a30d">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/><path d="M19.5 4.5 17 7M7 17l-2.5 2.5"/></svg>
+            </div>
+          </div>
+          <h3 class="project__title">Ghool Tashan</h3>
+          <p class="project__desc">A 2D game built in Unity with C#.</p>
+          <ul class="project__tags"><li>Unity</li><li>C#</li><li>2D</li></ul>
+          <div class="project__links"><span>Café Bazaar</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────  STACK  ───────────────────── -->
+  <section class="section stack" id="stack">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><i></i>The toolkit</span>
+        <h2 class="section-title">Deep where it matters, <span class="grad-text">broad by design.</span></h2>
+      </div>
+
+      <div class="stack__grid">
+        <article class="stack-card reveal" data-tilt>
+          <header>
+            <span class="stack-card__kicker">01 / Languages</span>
+            <h3>Fluent in the metal</h3>
+          </header>
+          <ul class="tag-list">
+            <li>Kotlin</li><li>Java</li><li>Swift</li><li>Dart</li><li>TypeScript</li><li>JavaScript</li><li>PHP</li><li>C#</li><li>C++</li><li>Python</li><li>SQL</li>
+          </ul>
+        </article>
+
+        <article class="stack-card reveal" data-tilt>
+          <header>
+            <span class="stack-card__kicker">02 / Frameworks</span>
+            <h3>Where I build</h3>
+          </header>
+          <ul class="tag-list">
+            <li class="hot">Flutter</li><li class="hot">Android SDK</li><li>iOS</li><li class="hot">React</li><li class="hot">Next.js</li><li>Unity</li><li>Dagger 2</li><li>Material UI</li><li>BLoC</li><li>SQLite</li>
+          </ul>
+        </article>
+
+        <article class="stack-card reveal" data-tilt>
+          <header>
+            <span class="stack-card__kicker">03 / Architecture</span>
+            <h3>Is the product</h3>
+          </header>
+          <ul class="tag-list">
+            <li>Clean Architecture</li><li>MVVM</li><li>MVP</li><li>OOP</li><li>Dependency Injection</li><li>Package-by-feature</li><li>Agile</li>
+          </ul>
+        </article>
+
+        <article class="stack-card reveal" data-tilt>
+          <header>
+            <span class="stack-card__kicker">04 / Backend &amp; Services</span>
+            <h3>Plugged in</h3>
+          </header>
+          <ul class="tag-list">
+            <li class="hot">Laravel</li><li class="hot">WordPress</li><li class="hot">Django</li><li>REST</li><li>Firebase</li><li>Firestore</li><li>WebSocket</li><li>Cloud Messaging</li><li>Remote Config</li>
+          </ul>
+        </article>
+
+        <article class="stack-card reveal" data-tilt>
+          <header>
+            <span class="stack-card__kicker">05 / Platform APIs</span>
+            <h3>Native &amp; beyond</h3>
+          </header>
+          <ul class="tag-list">
+            <li>In-App Billing</li><li>Push Notifications</li><li>Maps &amp; Location</li><li>Sensors</li><li>Audio/Video Streaming</li><li>Play Games</li><li>AdMob</li>
+          </ul>
+        </article>
+
+        <article class="stack-card reveal" data-tilt>
+          <header>
+            <span class="stack-card__kicker">06 / State management</span>
+            <h3>Six ways to Sunday</h3>
+          </header>
+          <ul class="tag-list">
+            <li>BLoC</li><li>Cubit</li><li>Provider</li><li>Riverpod</li><li>MobX</li><li>GetX</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="stack__bars reveal">
+        <div class="bar-item">
+          <div class="bar-item__head"><span>Flutter &amp; Dart</span><em>6+ yrs</em></div>
+          <div class="bar"><i style="--w:95%"></i></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-item__head"><span>Android (Kotlin / Java)/iOS</span><em>4+ yrs</em></div>
+          <div class="bar"><i style="--w:100%"></i></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-item__head"><span>React &amp; Next.js</span><em>Shipped</em></div>
+          <div class="bar"><i style="--w:82%"></i></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-item__head"><span>Laravel, WordPress &amp; PHP</span><em>Shipped</em></div>
+          <div class="bar"><i style="--w:78%"></i></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-item__head"><span>Unity / C#</span><em>Shipped</em></div>
+          <div class="bar"><i style="--w:70%"></i></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-item__head"><span>Team leadership</span><em>5+ yrs</em></div>
+          <div class="bar"><i style="--w:88%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────  CONTACT  ───────────────────── -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact__card reveal" data-tilt data-tilt-max="4">
+        <div class="contact__glow"></div>
+        <div class="contact__inner">
+          <span class="eyebrow"><i></i>Let's build</span>
+          <h2 class="contact__title">Have a product that deserves<br>to <span class="grad-text">ship properly?</span></h2>
+          <p class="contact__text">
+            I'm open to senior &amp; lead engineering roles and select consulting engagements.
+            Tell me what you're building — I'll tell you how I'd approach it.
+          </p>
+
+          <div class="contact__actions">
+            <a href="mailto:mehrdad.mohajerpour@gmail.com" class="btn btn--primary btn--lg" data-magnetic>
+              <span>mehrdad.mohajerpour@gmail.com</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="btn btn--ghost btn--lg" id="copyMail" data-magnetic>
+              <span class="copy-label">Copy email</span>
+            </button>
+          </div>
+
+          <div class="contact__socials">
+            <a href="https://wa.me/6285956195200" class="chat-btn chat-btn--wa" target="_blank" rel="noopener noreferrer" data-magnetic aria-label="Chat with Mehrdad on WhatsApp (opens in a new tab)">
+              <span class="chat-btn__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.49-8.41"/></svg>
+              </span>
+              <span class="chat-btn__label">Chat on WhatsApp</span>
+              <svg class="chat-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <a href="https://t.me/azarakhsh_1990" class="chat-btn chat-btn--tg" target="_blank" rel="noopener noreferrer" data-magnetic aria-label="Chat with Mehrdad on Telegram (opens in a new tab)">
+              <span class="chat-btn__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              </span>
+              <span class="chat-btn__label">Chat on Telegram</span>
+              <svg class="chat-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+
+          <div class="contact__meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              Istanbul, Turkey · Remote worldwide
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="nav__logo-mark">MM</span>
+      <p>Designed &amp; built from scratch.<br>© <span id="year"></span> Mehrdad Mohajerpour.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="mailto:mehrdad.mohajerpour@gmail.com">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+<script src="site-assets/js/main.js" defer></script>
 </body>
 </html>
