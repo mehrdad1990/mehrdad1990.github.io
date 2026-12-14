@@ -1117,3 +1117,70 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 30px); }
   .reveal { opacity: 1; transform: none; }
   .bg__orb { animation: none; }
 }
+
+/* ============================================================
+   Language switch
+   ============================================================ */
+.nav__lang {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 34px; min-width: 42px; padding: 0 13px; border-radius: var(--r-full);
+  font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+  color: var(--text-2); background: var(--surface);
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  transition: color .25s, background .25s, border-color .25s;
+}
+.nav__lang:hover { color: var(--text); background: var(--surface-2); border-color: var(--border-hi); }
+.nav__lang--menu { display: none; }
+
+@media (max-width: 860px) {
+  .nav .nav__lang { display: none; }
+  .nav__links .nav__lang--menu {
+    display: flex; align-items: center; justify-content: flex-start;
+    height: auto; min-width: 0; padding: 13px 16px; border-radius: var(--r-md, 14px);
+    font-size: .98rem; font-weight: 600; color: var(--text-2);
+    background: transparent; border: 0; box-shadow: none;
+  }
+  .nav__links .nav__lang--menu:hover { color: var(--text); background: var(--surface); }
+}
+
+/* ============================================================
+   RTL — Persian edition (/fa)
+   ============================================================ */
+html[dir="rtl"] body { font-family: "Vazirmatn", var(--font-sans); }
+html[dir="rtl"] :is(.eyebrow, .tl__tag, .section-title, .hero__title, .contact__title,
+  .mini-card h3, .stack-card h3, .stat__num, .btn, .filter, .nav__link, .pill,
+  .project__title, .tl__role, .sub-head, .edu-card__deg) { letter-spacing: 0; }
+
+/* Persian ascenders and descenders need more room than the Latin headings */
+html[dir="rtl"] :is(.hero__title, .section-title) { line-height: 1.26; }
+html[dir="rtl"] .contact__title { line-height: 1.3; }
+html[dir="rtl"] :is(.hero__lead, .about__text p, .tl__desc, .project__desc,
+  .section-sub, .mini-card p, .contact__text) { line-height: 1.95; }
+html[dir="rtl"] .about__lead { line-height: 1.8; }
+
+html[dir="rtl"] .nav__actions { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .nav__logo-text,
+html[dir="rtl"] .sc__name { direction: ltr; unicode-bidi: isolate; }
+
+/* timeline rail and markers sit on the right in RTL */
+html[dir="rtl"] .timeline { padding-left: 0; padding-right: 32px; }
+html[dir="rtl"] .timeline::before { left: auto; right: 9px; }
+html[dir="rtl"] .timeline__marker { left: auto; right: -32px; }
+html[dir="rtl"] .timeline__item:hover .timeline__body { transform: translateX(-6px); }
+
+html[dir="rtl"] .sc__row em { margin-left: 0; margin-right: auto; }
+
+/* the hero visual sits on the left in RTL, so its outermost chip has to pull in */
+html[dir="rtl"] .float-chip--7 { left: 1%; }
+
+/* horizontal arrows point the other way */
+html[dir="rtl"] .btn svg { transform: scaleX(-1); }
+html[dir="rtl"] .btn:hover svg { transform: scaleX(-1) translateX(3px); }
+html[dir="rtl"] .chat-btn__arrow { transform: scaleX(-1); }
+html[dir="rtl"] .hero__title-accent::after { transform: translate(-3px, -3px); }
+
+/* Persian digits read better in the sans face than in the mono one */
+html[dir="rtl"] :is(.tl__when, .bar-item__head em, .sc__row em, .stack-card__kicker) {
+  font-family: "Vazirmatn", var(--font-sans);
+}
+html[dir="rtl"] .stack-card__kicker { font-size: .78rem; letter-spacing: .04em; }

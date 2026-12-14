@@ -10,6 +10,17 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const EMAIL = 'mehrdad.mohajerpour@gmail.com';
 
+  /* Strings the markup cannot carry, plus Persian digits for the /fa edition. */
+  const FA = (document.documentElement.lang || 'en').toLowerCase().startsWith('fa');
+  const T = FA
+    ? { menuOpen: 'باز کردن منو', menuClose: 'بستن منو',
+        toastCopied: 'ایمیل در کلیپ‌بورد کپی شد', labelCopied: 'کپی شد ✓',
+        toastMail: 'در حال باز کردن برنامهٔ ایمیل' }
+    : { menuOpen: 'Open menu', menuClose: 'Close menu',
+        toastCopied: 'Email copied to clipboard', labelCopied: 'Copied ✓',
+        toastMail: 'Opening your mail app' };
+  const digits = (n) => FA ? String(n).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]) : String(n);
+
   /* ------------------------------------------------------------
      0 · Theme (persisted)
      ------------------------------------------------------------ */
@@ -33,7 +44,7 @@
      1 · Year
      ------------------------------------------------------------ */
   const yearEl = $('#year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  if (yearEl) yearEl.textContent = digits(new Date().getFullYear());
 
   /* ------------------------------------------------------------
      1b · Footer height, so the contact section can centre its card
@@ -56,7 +67,7 @@
     const setMenu = (open) => {
       navLinks.classList.toggle('is-open', open);
       burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      burger.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
     };
     burger.addEventListener('click', () => setMenu(!navLinks.classList.contains('is-open')));
     $$('.nav__link', navLinks).forEach(l => l.addEventListener('click', () => setMenu(false)));
@@ -191,13 +202,13 @@
   const countUp = (el) => {
     const target = parseInt(el.dataset.count, 10) || 0;
     const suffix = el.dataset.suffix || '';
-    if (reduceMotion) { el.textContent = target + suffix; return; }
+    if (reduceMotion) { el.textContent = digits(target) + suffix; return; }
     const dur = 1600;
     const t0 = performance.now();
     const tick = (now) => {
       const p = Math.min((now - t0) / dur, 1);
       const eased = 1 - Math.pow(1 - p, 4);
-      el.textContent = Math.round(target * eased) + (p === 1 ? suffix : '');
+      el.textContent = digits(Math.round(target * eased)) + (p === 1 ? suffix : '');
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -434,16 +445,16 @@
       const label = $('.copy-label', copyBtn);
       try {
         await navigator.clipboard.writeText(EMAIL);
-        showToast('Email copied to clipboard');
+        showToast(T.toastCopied);
         if (label) {
           const prev = label.textContent;
-          label.textContent = 'Copied ✓';
+          label.textContent = T.labelCopied;
           setTimeout(() => { label.textContent = prev; }, 2000);
         }
       } catch {
         // clipboard blocked (no https / permission) → fall back to opening mail client
         window.location.href = `mailto:${EMAIL}`;
-        showToast('Opening your mail app');
+        showToast(T.toastMail);
       }
     });
   }
