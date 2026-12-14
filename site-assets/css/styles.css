@@ -1147,19 +1147,6 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 30px); }
 }
 
 /* ============================================================
-   Language switch — mobile menu + footer
-   ============================================================ */
-.nav__lang--menu { display: none; }
-@media (max-width: 860px) {
-  .nav__links .nav__lang--menu {
-    display: flex; align-items: center; justify-content: flex-start;
-    padding: 13px 16px; border-radius: var(--r-md, 14px);
-    font-size: .98rem; font-weight: 600; color: var(--text-2);
-  }
-  .nav__links .nav__lang--menu:hover { color: var(--text); background: var(--surface); }
-}
-
-/* ============================================================
    RTL — Persian edition (/fa)
    ============================================================ */
 html[dir="rtl"] body { font-family: "Vazirmatn", var(--font-sans); }
