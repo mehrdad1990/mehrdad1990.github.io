@@ -457,10 +457,12 @@ p.subhead:first-child { margin-top: 0; }
   border-top: 1px solid var(--rule);
   background: linear-gradient(var(--paper), var(--paper-2));
 }
-.foot__row { display: grid; grid-template-columns: 1fr auto; gap: 20px 32px; align-items: baseline; }
+.foot__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; align-items: baseline; }
 .foot__name { margin: 0; font-family: var(--serif); font-size: 1.15rem; color: var(--ink); }
 .foot__name .fa { font-family: var(--fa); font-size: 1rem; color: var(--ink-2); margin-inline-start: 10px; }
 .foot__meta { margin: 0; font-size: .86rem; color: var(--ink-3); }
+.foot__meta + .foot__meta { margin-top: 2px; }
+.foot__meta--fa { text-align: left; }
 .foot__meta .fa { font-family: var(--fa); }
 .foot__links { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .86rem; }
 .foot__links a {
@@ -472,8 +474,6 @@ p.subhead:first-child { margin-top: 0; }
   font: inherit; color: var(--ink-2);
   border-bottom: 1px solid var(--rule);
 }
-.foot__colophon { margin: 26px 0 0; font: 500 .68rem/1.6 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
-.foot__colophon .fa { font-family: var(--fa); letter-spacing: 0; text-transform: none; }
 
 /* ---------------------------------------------------------------- reveal */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1); }
@@ -508,7 +508,6 @@ p.subhead:first-child { margin-top: 0; }
   .gallery__pair { grid-template-columns: minmax(0, 1fr); }
   .gallery__wide .shot__frame { aspect-ratio: 1.9 / 1; }
   .lb__close { top: 12px; inset-inline-end: 14px; }
-  .foot__row { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Persian column needs a touch more measure on very wide screens */
@@ -590,7 +589,6 @@ p.subhead:first-child { margin-top: 0; }
       <ul class="mast__meta">
         <li><a href="mailto:mehrdad.mohajerpour@gmail.com">mehrdad.mohajerpour@gmail.com</a></li>
         <li>Mashhad, Iran · <span lang="fa" dir="rtl">مشهد، ایران</span></li>
-        <li><a href="https://mehrdad1990.github.io/">Portfolio</a></li>
         <li><button class="meta-print" type="button" data-print aria-label="Print this CV or save it as a PDF">Print / PDF</button></li>
       </ul>
     </div>
@@ -599,7 +597,7 @@ p.subhead:first-child { margin-top: 0; }
       <div class="portrait__frame">
         <img src="assets/portrait.jpg" alt="Portrait of Mehrdad Mohajerpour" width="303" height="403" />
       </div>
-      <figcaption>Mashhad · 2026<span class="fa" lang="fa" dir="rtl">مشهد · ۱۴۰۵</span></figcaption>
+      <figcaption>Mashhad · <span data-year>2026</span><span class="fa" lang="fa" dir="rtl">مشهد · <span data-year-fa>۱۴۰۵</span></span></figcaption>
     </figure>
   </div>
 
@@ -617,7 +615,7 @@ p.subhead:first-child { margin-top: 0; }
       <span class="stat__lbl">Courses taught<span class="fa" lang="fa" dir="rtl">درس تدریس‌شده</span></span>
     </li>
     <li>
-      <span class="stat__num">7<sup>+</sup></span>
+      <span class="stat__num"><span data-teaching-years>7</span><sup>+</sup></span>
       <span class="stat__lbl">Years lecturing<span class="fa" lang="fa" dir="rtl">سال تدریس در دانشگاه</span></span>
     </li>
   </ul>
@@ -980,7 +978,7 @@ p.subhead:first-child { margin-top: 0; }
                 <p class="appt__org">Sadjad University of Mashhad</p>
               </div>
             </div>
-            <span class="appt__dur">2 years</span>
+            <span class="appt__dur"><span data-sadjad-tenure>2 years</span></span>
           </div>
           <div class="appt">
             <div>
@@ -1013,7 +1011,7 @@ p.subhead:first-child { margin-top: 0; }
                 <p class="appt__org">دانشگاه سجاد مشهد</p>
               </div>
             </div>
-            <span class="appt__dur">۲ سال</span>
+            <span class="appt__dur"><span data-sadjad-tenure-fa>۲ سال</span></span>
           </div>
           <div class="appt">
             <div>
@@ -1053,7 +1051,7 @@ p.subhead:first-child { margin-top: 0; }
           <p class="subhead">Teaching experience</p>
           <div class="entry">
             <h3 class="entry__role">University Lecturer — English Language</h3>
-            <p class="entry__meta">Sadjad University of Mashhad · 2 years</p>
+            <p class="entry__meta">Sadjad University of Mashhad · <span data-sadjad-tenure>2 years</span></p>
           </div>
           <div class="entry">
             <h3 class="entry__role">University Lecturer — English Department</h3>
@@ -1094,7 +1092,7 @@ p.subhead:first-child { margin-top: 0; }
           <p class="subhead">تجربهٔ تدریس</p>
           <div class="entry">
             <h3 class="entry__role">مدرس دانشگاه — زبان انگلیسی</h3>
-            <p class="entry__meta">دانشگاه سجاد مشهد · ۲ سال</p>
+            <p class="entry__meta">دانشگاه سجاد مشهد · <span data-sadjad-tenure-fa>۲ سال</span></p>
           </div>
           <div class="entry">
             <h3 class="entry__role">مدرس دانشگاه — گروه زبان انگلیسی</h3>
@@ -1244,20 +1242,14 @@ p.subhead:first-child { margin-top: 0; }
     <div class="foot__row">
       <div>
         <p class="foot__name">Mehrdad Mohajerpour <span class="fa" lang="fa" dir="rtl">مهرداد مهاجرپور</span></p>
-        <p class="foot__meta">Academic CV · updated December 2026 · <span lang="fa" dir="rtl">آخرین به‌روزرسانی: آذر ۱۴۰۵</span></p>
+        <p class="foot__meta">Academic CV · updated <span data-updated>December 2026</span></p>
+        <p class="foot__meta foot__meta--fa" lang="fa" dir="rtl">آخرین به‌روزرسانی: <span data-updated-fa>آذر ۱۴۰۵</span></p>
         <p class="foot__links">
           <a href="mailto:mehrdad.mohajerpour@gmail.com">Email</a>
-          <a href="https://mehrdad1990.github.io/">Portfolio</a>
-          <a href="../">← Back to the main site</a>
           <button class="foot__print" type="button" data-print aria-label="Print this CV or save it as a PDF">Print / PDF</button>
         </p>
       </div>
-      <p class="foot__meta"><span lang="fa" dir="rtl">هر دو زبان در یک صفحه</span> · English &amp; Persian on one page</p>
     </div>
-    <p class="foot__colophon">
-      Set in Newsreader and Vazirmatn
-      <span class="fa" lang="fa" dir="rtl">· با قلم‌های نیوزریدر و وزیرمتن</span>
-    </p>
   </div>
 </footer>
 
@@ -1272,6 +1264,37 @@ p.subhead:first-child { margin-top: 0; }
 (() => {
   'use strict';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // living dates — the calendar moves, so the current year, the time in post
+  // and the years of lecturing are computed instead of typed
+  const yearsSince = (y, m, d) => Math.max(1, Math.floor((Date.now() - new Date(y, m, d)) / 31557600000));
+  const faDigits = '۰۱۲۳۴۵۶۷۸۹';
+  const toFa = (n) => String(n).replace(/\d/g, (c) => faDigits[+c]);
+  const setAll = (attr, value) => {
+    document.querySelectorAll('[' + attr + ']').forEach((el) => { el.textContent = value; });
+  };
+  const now = new Date();
+
+  const tenure = yearsSince(2024, 9, 1);
+  setAll('data-sadjad-tenure', tenure + (tenure === 1 ? ' year' : ' years'));
+  setAll('data-sadjad-tenure-fa', toFa(tenure) + ' سال');
+
+  setAll('data-teaching-years', String(yearsSince(2019, 9, 1)));
+
+  setAll('data-year', String(now.getFullYear()));
+  setAll('data-updated', now.toLocaleString('en-US', { month: 'long' }) + ' ' + now.getFullYear());
+
+  try {
+    const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { month: 'long', year: 'numeric' }).formatToParts(now);
+    const pick = (type) => (parts.find((p) => p.type === type) || {}).value || '';
+    const faYear = pick('year');
+    if (/[۰-۹]/.test(faYear)) {
+      setAll('data-year-fa', faYear);
+      setAll('data-updated-fa', (pick('month') + ' ' + faYear).trim());
+    }
+  } catch (err) {
+    // older browsers keep the dates written into the markup
+  }
 
   // print
   document.querySelectorAll('[data-print]').forEach((btn) =>
