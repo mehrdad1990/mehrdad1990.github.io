@@ -704,6 +704,26 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 30px); }
 .cert-card__name { font-weight: 650; font-size: .96rem; margin-bottom: 3px; }
 .cert-card__meta { font-size: .8rem; color: var(--text-3); }
 
+/* many certificates: education keeps its own column, the list splits in two */
+.edu-cert { grid-template-columns: minmax(0, .82fr) minmax(0, 1.35fr); }
+.cert-groups { display: grid; gap: 26px; }
+.cert-group__title {
+  font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--text-3); margin-bottom: 12px;
+}
+.cert-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cert-list .cert-card { margin-bottom: 0; padding: 15px 16px; gap: 12px; align-items: center; }
+.cert-list .cert-card__mark { width: 32px; height: 32px; border-radius: 10px; font-size: .92rem; }
+.cert-list .cert-card__name { font-size: .88rem; line-height: 1.45; margin-bottom: 2px; }
+.cert-list .cert-card__meta { font-size: .74rem; line-height: 1.45; }
+
+@media (max-width: 1180px) {
+  .edu-cert { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+}
+@media (max-width: 640px) {
+  .cert-list { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ============================================================
    Work / projects
    ============================================================ */
@@ -1137,7 +1157,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 30px); }
 html[dir="rtl"] body { font-family: "Vazirmatn", var(--font-sans); }
 html[dir="rtl"] :is(.eyebrow, .tl__tag, .section-title, .hero__title, .contact__title,
   .mini-card h3, .stack-card h3, .stat__num, .btn, .filter, .nav__link, .pill,
-  .project__title, .tl__role, .sub-head, .edu-card__deg) { letter-spacing: 0; }
+  .project__title, .tl__role, .sub-head, .edu-card__deg, .cert-group__title) { letter-spacing: 0; }
 
 /* Persian ascenders and descenders need more room than the Latin headings */
 html[dir="rtl"] :is(.hero__title, .section-title) { line-height: 1.26; }
