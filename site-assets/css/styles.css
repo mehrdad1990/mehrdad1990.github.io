@@ -1119,26 +1119,14 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 30px); }
 }
 
 /* ============================================================
-   Language switch
+   Language switch — mobile menu + footer
    ============================================================ */
-.nav__lang {
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 34px; min-width: 42px; padding: 0 13px; border-radius: var(--r-full);
-  font-size: .78rem; font-weight: 700; letter-spacing: .02em;
-  color: var(--text-2); background: var(--surface);
-  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
-  transition: color .25s, background .25s, border-color .25s;
-}
-.nav__lang:hover { color: var(--text); background: var(--surface-2); border-color: var(--border-hi); }
 .nav__lang--menu { display: none; }
-
 @media (max-width: 860px) {
-  .nav .nav__lang { display: none; }
   .nav__links .nav__lang--menu {
     display: flex; align-items: center; justify-content: flex-start;
-    height: auto; min-width: 0; padding: 13px 16px; border-radius: var(--r-md, 14px);
+    padding: 13px 16px; border-radius: var(--r-md, 14px);
     font-size: .98rem; font-weight: 600; color: var(--text-2);
-    background: transparent; border: 0; box-shadow: none;
   }
   .nav__links .nav__lang--menu:hover { color: var(--text); background: var(--surface); }
 }

@@ -14,7 +14,7 @@
   const FA = (document.documentElement.lang || 'en').toLowerCase().startsWith('fa');
   const T = FA
     ? { menuOpen: 'باز کردن منو', menuClose: 'بستن منو',
-        toastCopied: 'ایمیل در کلیپ‌بورد کپی شد', labelCopied: 'کپی شد ✓',
+        toastCopied: 'ایمیل کپی شد', labelCopied: 'کپی شد ✓',
         toastMail: 'در حال باز کردن برنامهٔ ایمیل' }
     : { menuOpen: 'Open menu', menuClose: 'Close menu',
         toastCopied: 'Email copied to clipboard', labelCopied: 'Copied ✓',
