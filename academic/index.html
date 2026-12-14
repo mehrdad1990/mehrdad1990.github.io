@@ -147,6 +147,14 @@ a { color: inherit; }
   transition: border-color .25s, color .25s;
 }
 .mast__meta a:hover { color: #fff; border-color: var(--gold); }
+.meta-print, .foot__print {
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit;
+  background: none; border: 0; padding: 0 0 1px; cursor: pointer;
+  border-bottom: 1px solid rgba(163, 133, 74, .55);
+  transition: color .25s, border-color .25s;
+}
+.meta-print:hover, .meta-print:focus-visible { color: #fff; border-color: var(--gold); }
+.foot__print:hover, .foot__print:focus-visible { color: var(--accent); border-color: rgba(123, 45, 35, .5); }
 
 .portrait { margin: 6px 0 0; position: relative; }
 .portrait__frame { position: relative; padding: 10px; border: 1px solid rgba(242, 234, 218, .26); background: #ece2cd; }
@@ -358,20 +366,6 @@ p.subhead:first-child { margin-top: 0; }
 .rail a:hover .lbl, .rail a:focus-visible .lbl { opacity: 1; }
 @media (min-width: 1360px) { .rail { display: block; } }
 
-/* ---------------------------------------------------------------- print button */
-.print-btn {
-  position: fixed; z-index: 30; inset-inline-end: 24px; bottom: 24px;
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 12px 18px; border-radius: 999px; cursor: pointer;
-  background: rgba(247, 242, 231, .92); color: var(--ink);
-  border: 1px solid var(--rule); backdrop-filter: blur(8px);
-  font: 600 10px/1 var(--ui); letter-spacing: .18em; text-transform: uppercase;
-  box-shadow: 0 12px 30px -14px rgba(25, 23, 18, .45);
-  transition: transform .3s, border-color .3s, background .3s;
-}
-.print-btn:hover { transform: translateY(-2px); border-color: rgba(123, 45, 35, .4); }
-.print-btn svg { width: 15px; height: 15px; }
-
 /* ---------------------------------------------------------------- footer */
 .foot {
   margin-top: 40px; padding: 40px 0 56px;
@@ -389,6 +383,10 @@ p.subhead:first-child { margin-top: 0; }
   padding-bottom: 1px; transition: color .25s, border-color .25s;
 }
 .foot__links a:hover { color: var(--accent); border-color: rgba(123, 45, 35, .5); }
+.foot__links .foot__print {
+  font: inherit; color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+}
 .foot__colophon { margin: 26px 0 0; font: 500 .68rem/1.6 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 .foot__colophon .fa { font-family: var(--fa); letter-spacing: 0; text-transform: none; }
 
@@ -423,12 +421,6 @@ p.subhead:first-child { margin-top: 0; }
   .sec__head { margin-bottom: 20px; }
   .courses { columns: 1; }
   .foot__row { grid-template-columns: minmax(0, 1fr); }
-  .print-btn {
-    inset-inline-end: 14px; bottom: 14px; padding: 0; width: 44px; height: 44px;
-    justify-content: center; border-radius: 50%;
-  }
-  .print-btn svg { width: 17px; height: 17px; }
-  .print-btn .print-btn__txt { display: none; }
 }
 
 /* Persian column needs a touch more measure on very wide screens */
@@ -441,7 +433,8 @@ p.subhead:first-child { margin-top: 0; }
   @page { margin: 14mm 15mm; }
   html { scroll-behavior: auto; }
   body { background: #fff; color: #111; font-size: 10.5pt; line-height: 1.5; }
-  body::before, .rail, .print-btn, .skip, .mast__hatch, .mast__star { display: none !important; }
+  body::before, .rail, .skip, .mast__hatch, .mast__star,
+  .meta-print, .foot__print { display: none !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .mast { background: #fff; color: #111; border-bottom: 1.5pt solid #111; }
   .mast__in { padding: 0 0 8mm; grid-template-columns: 1fr 42mm; gap: 12mm; }
@@ -507,6 +500,7 @@ p.subhead:first-child { margin-top: 0; }
         <li><a href="mailto:mehrdad.mohajerpour@gmail.com">mehrdad.mohajerpour@gmail.com</a></li>
         <li>Mashhad, Iran · <span lang="fa" dir="rtl">مشهد، ایران</span></li>
         <li><a href="https://mehrdad1990.github.io/">Portfolio</a></li>
+        <li><button class="meta-print" type="button" data-print aria-label="Print this CV or save it as a PDF">Print / PDF</button></li>
       </ul>
     </div>
 
@@ -1069,6 +1063,7 @@ p.subhead:first-child { margin-top: 0; }
           <a href="mailto:mehrdad.mohajerpour@gmail.com">Email</a>
           <a href="https://mehrdad1990.github.io/">Portfolio</a>
           <a href="../">← Back to the main site</a>
+          <button class="foot__print" type="button" data-print aria-label="Print this CV or save it as a PDF">Print / PDF</button>
         </p>
       </div>
       <p class="foot__meta"><span lang="fa" dir="rtl">هر دو زبان در یک صفحه</span> · English &amp; Persian on one page</p>
@@ -1080,12 +1075,6 @@ p.subhead:first-child { margin-top: 0; }
   </div>
 </footer>
 
-<button class="print-btn" id="printBtn" type="button" aria-label="Print this CV or save it as a PDF">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M6 9V3h12v6" /><path d="M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2" /><rect x="6" y="14" width="12" height="7" rx="1" />
-  </svg>
-  <span class="print-btn__txt">Print / PDF</span>
-</button>
 
 <script>
 (() => {
@@ -1093,8 +1082,8 @@ p.subhead:first-child { margin-top: 0; }
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // print
-  const printBtn = document.getElementById('printBtn');
-  if (printBtn) printBtn.addEventListener('click', () => window.print());
+  document.querySelectorAll('[data-print]').forEach((btn) =>
+    btn.addEventListener('click', () => window.print()));
 
   // reveal on scroll
   const reveals = Array.from(document.querySelectorAll('.reveal'));
