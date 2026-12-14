@@ -298,6 +298,9 @@ main { position: relative; z-index: 1; }
 .col--fa .deg__facts { font-family: var(--fa); letter-spacing: 0; font-size: .8rem; }
 
 .appt { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; }
+.appt__main { display: flex; align-items: flex-start; gap: 16px; }
+.appt__logo { flex: none; width: 88px; padding-top: 4px; }
+.appt__logo img { display: block; width: 100%; height: auto; filter: invert(1); opacity: .6; }
 .appt__role { font-size: 1.05rem; line-height: 1.45; }
 .appt__org { margin: 4px 0 0; font-size: .9rem; color: var(--ink-3); }
 .appt__org cite { font-style: italic; }
@@ -309,6 +312,88 @@ main { position: relative; z-index: 1; }
 
 .entry__role { font-size: 1.02rem; line-height: 1.5; }
 .entry__meta { margin: 5px 0 0; font-size: .88rem; color: var(--ink-3); }
+
+/* invited talk ------------------------------------------------------- */
+.talk__kicker {
+  margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  font: 600 9.5px/1.6 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+}
+.col--fa .talk__kicker { font-family: var(--fa); letter-spacing: 0; text-transform: none; font-size: .8rem; }
+.talk__title {
+  margin: 0; font-family: var(--serif); font-weight: 400;
+  font-size: clamp(1.55rem, 2.7vw, 2.05rem); line-height: 1.22; letter-spacing: -.015em;
+  color: var(--ink); text-wrap: balance;
+}
+.col--fa .talk__title {
+  font-family: var(--fa); font-weight: 700; font-size: clamp(1.24rem, 2vw, 1.5rem);
+  line-height: 1.7; letter-spacing: 0;
+}
+.talk__when {
+  margin: 13px 0 0; display: grid; gap: 2px;
+  font: 500 .72rem/1.65 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+}
+.talk__when span:last-child { color: var(--ink-3); }
+.talk__when span:last-child::before { content: ""; display: inline-block; width: 14px; height: 1px; margin-inline-end: 8px; vertical-align: 3px; background: var(--gold); }
+.col--fa .talk__when { font-family: var(--fa); letter-spacing: 0; text-transform: none; font-size: .8rem; line-height: 2; }
+.talk__body { margin: 18px 0 0; }
+.talk__body p { margin: 0 0 14px; }
+.talk__body p:last-child { margin-bottom: 0; }
+.talk__link { margin: 18px 0 0; font-size: .9rem; }
+.col--fa .talk__link { font-family: var(--fa); font-size: .86rem; }
+.talk__link a {
+  color: var(--ink-2); text-decoration: none; padding-bottom: 2px;
+  border-bottom: 1px solid rgba(123, 45, 35, .35);
+  transition: color .25s, border-color .25s;
+}
+.talk__link a:hover, .talk__link a:focus-visible { color: var(--accent); border-color: var(--accent); }
+.talk__link a span { color: var(--accent); }
+
+.gallery { margin: 38px 0 0; }
+.shot { margin: 0; }
+.shot__frame {
+  position: relative; display: block; overflow: hidden;
+  background: var(--paper-2); border: 1px solid var(--rule);
+  box-shadow: 0 24px 44px -38px rgba(25, 23, 18, .7);
+  cursor: zoom-in;
+}
+.shot__frame img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(.94) contrast(1.03);
+  transition: transform .9s cubic-bezier(.22, 1, .36, 1), filter .45s;
+}
+.shot__frame:hover img, .shot__frame:focus-visible img { transform: scale(1.025); filter: saturate(1) contrast(1.05); }
+.gallery__wide .shot__frame { aspect-ratio: 2.15 / 1; }
+.gallery__wide .shot__frame img { object-position: 50% 56%; }
+.gallery__pair { margin: 14px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gallery__pair .shot__frame { aspect-ratio: 4 / 3; }
+.gallery__pair .shot__frame img { object-position: 50% 42%; }
+.shot figcaption {
+  margin-top: 10px; font-size: .8rem; line-height: 1.55; color: var(--ink-3);
+}
+.shot figcaption .fa {
+  display: block; margin-top: 1px;
+  font-family: var(--fa); font-size: .82rem; line-height: 1.75;
+}
+
+.lb {
+  margin: auto; padding: 0; border: 0; background: transparent; color: var(--cream);
+  max-width: min(1180px, 94vw); max-height: 92vh; width: auto; overflow: visible;
+}
+.lb::backdrop { background: rgba(13, 14, 10, .92); }
+.lb__img { display: block; margin: 0 auto; max-width: 100%; max-height: 78vh; width: auto; height: auto; }
+.lb__cap {
+  margin: 16px 0 0; text-align: center; font-size: .84rem; line-height: 1.6;
+  color: rgba(242, 234, 218, .72);
+}
+.lb__cap .fa { font-family: var(--fa); }
+.lb__close {
+  position: fixed; top: 20px; inset-inline-end: 24px; z-index: 2;
+  font: 600 10px/1 var(--ui); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--cream); background: rgba(242, 234, 218, .08);
+  border: 1px solid rgba(242, 234, 218, .28); border-radius: 999px;
+  padding: 10px 16px 11px; cursor: pointer; transition: background .2s, border-color .2s;
+}
+.lb__close:hover { background: rgba(242, 234, 218, .16); border-color: rgba(242, 234, 218, .5); }
 
 .courses {
   margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 28px;
@@ -420,6 +505,9 @@ p.subhead:first-child { margin-top: 0; }
   .sec { padding: 44px 0 40px; }
   .sec__head { margin-bottom: 20px; }
   .courses { columns: 1; }
+  .gallery__pair { grid-template-columns: minmax(0, 1fr); }
+  .gallery__wide .shot__frame { aspect-ratio: 1.9 / 1; }
+  .lb__close { top: 12px; inset-inline-end: 14px; }
   .foot__row { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -462,6 +550,9 @@ p.subhead:first-child { margin-top: 0; }
   .lead--drop::first-letter { font-size: 2.4em; color: #111; }
   .pub__title, .item__title, .deg__field, .appt__role, .entry__role { font-size: 11pt; }
   .tag { color: #333; border-color: #bbb; }
+  .gallery, .lb { display: none !important; }
+  .talk__when { color: #555; }
+  .talk__link a { border-bottom: 0; }
   .foot { background: none; border-top: 1px solid #bbb; padding-top: 5mm; }
   a { text-decoration: none; color: inherit; }
 }
@@ -492,8 +583,8 @@ p.subhead:first-child { margin-top: 0; }
       <p class="mast__fa-name" lang="fa" dir="rtl">مهرداد مهاجرپور</p>
 
       <p class="mast__role">
-        PhD in Applied Linguistics (TEFL) · Lecturer at Islamic Azad University of Mashhad
-        <span class="fa" lang="fa" dir="rtl">دکتری آموزش زبان انگلیسی · مدرس دانشگاه آزاد اسلامی مشهد</span>
+        PhD in Applied Linguistics (TEFL) · Lecturer at Sadjad University of Mashhad
+        <span class="fa" lang="fa" dir="rtl">دکتری آموزش زبان انگلیسی · مدرس دانشگاه سجاد مشهد</span>
       </p>
 
       <ul class="mast__meta">
@@ -522,11 +613,11 @@ p.subhead:first-child { margin-top: 0; }
       <span class="stat__lbl">Research projects<span class="fa" lang="fa" dir="rtl">پروژهٔ پژوهشی</span></span>
     </li>
     <li>
-      <span class="stat__num">12</span>
+      <span class="stat__num">18</span>
       <span class="stat__lbl">Courses taught<span class="fa" lang="fa" dir="rtl">درس تدریس‌شده</span></span>
     </li>
     <li>
-      <span class="stat__num">5<sup>+</sup></span>
+      <span class="stat__num">7<sup>+</sup></span>
       <span class="stat__lbl">Years lecturing<span class="fa" lang="fa" dir="rtl">سال تدریس در دانشگاه</span></span>
     </li>
   </ul>
@@ -543,6 +634,7 @@ p.subhead:first-child { margin-top: 0; }
     <li><a href="#appointments" data-sec="appointments">06<span class="lbl">Appointments</span></a></li>
     <li><a href="#teaching" data-sec="teaching">07<span class="lbl">Teaching</span></a></li>
     <li><a href="#training" data-sec="training">08<span class="lbl">Training</span></a></li>
+    <li><a href="#talk" data-sec="talk">09<span class="lbl">Talk</span></a></li>
   </ol>
 </nav>
 
@@ -881,6 +973,16 @@ p.subhead:first-child { margin-top: 0; }
       <div class="sec__body reveal">
         <div class="col col--en" lang="en">
           <div class="appt">
+            <div class="appt__main">
+              <span class="appt__logo"><img src="assets/sadjad.png" alt="Sadjad University of Mashhad" width="292" height="89" loading="lazy" /></span>
+              <div>
+                <h3 class="appt__role">University Lecturer <span class="tag">Current</span></h3>
+                <p class="appt__org">Sadjad University of Mashhad</p>
+              </div>
+            </div>
+            <span class="appt__dur">2 years</span>
+          </div>
+          <div class="appt">
             <div>
               <h3 class="appt__role">University Lecturer (teaching staff)</h3>
               <p class="appt__org">Islamic Azad University of Mashhad — Department of English</p>
@@ -903,6 +1005,16 @@ p.subhead:first-child { margin-top: 0; }
           </div>
         </div>
         <div class="col col--fa" lang="fa" dir="rtl">
+          <div class="appt">
+            <div class="appt__main">
+              <span class="appt__logo"><img src="assets/sadjad.png" alt="دانشگاه سجاد مشهد" width="292" height="89" loading="lazy" /></span>
+              <div>
+                <h3 class="appt__role">مدرس دانشگاه <span class="tag">اکنون</span></h3>
+                <p class="appt__org">دانشگاه سجاد مشهد</p>
+              </div>
+            </div>
+            <span class="appt__dur">۲ سال</span>
+          </div>
           <div class="appt">
             <div>
               <h3 class="appt__role">مدرس دانشگاه (مربی، حق‌التدریس)</h3>
@@ -940,6 +1052,10 @@ p.subhead:first-child { margin-top: 0; }
         <div class="col col--en" lang="en">
           <p class="subhead">Teaching experience</p>
           <div class="entry">
+            <h3 class="entry__role">University Lecturer — English Language</h3>
+            <p class="entry__meta">Sadjad University of Mashhad · 2 years</p>
+          </div>
+          <div class="entry">
             <h3 class="entry__role">University Lecturer — English Department</h3>
             <p class="entry__meta">Islamic Azad University of Mashhad · 5 years</p>
           </div>
@@ -966,10 +1082,20 @@ p.subhead:first-child { margin-top: 0; }
             <li>Advanced Listening &amp; Speaking</li>
             <li>General English</li>
             <li>English for Specific Purposes</li>
+            <li>Introduction to CALL</li>
+            <li>Lecturing &amp; Oral Presentation</li>
+            <li>Literary Terms &amp; Techniques</li>
+            <li>Seminar for Teaching Languages in Iran</li>
+            <li>Study Skills</li>
+            <li>Teaching Language Components</li>
           </ul>
         </div>
         <div class="col col--fa" lang="fa" dir="rtl">
           <p class="subhead">تجربهٔ تدریس</p>
+          <div class="entry">
+            <h3 class="entry__role">مدرس دانشگاه — زبان انگلیسی</h3>
+            <p class="entry__meta">دانشگاه سجاد مشهد · ۲ سال</p>
+          </div>
           <div class="entry">
             <h3 class="entry__role">مدرس دانشگاه — گروه زبان انگلیسی</h3>
             <p class="entry__meta">دانشگاه آزاد اسلامی مشهد · ۵ سال</p>
@@ -997,6 +1123,12 @@ p.subhead:first-child { margin-top: 0; }
             <li>گفت‌وشنود پیشرفته</li>
             <li>زبان عمومی</li>
             <li>زبان تخصصی</li>
+            <li>مبانی آموزش زبان به کمک فناوری</li>
+            <li>فنون سخنرانی و مناظره</li>
+            <li>مکاتبات انگلیسی — فنون و صناعات ادبی</li>
+            <li>سمینار آموزش زبان در ایران</li>
+            <li>مهارت‌های مطالعه و یادگیری</li>
+            <li>روش تدریس مؤلفه‌های زبان</li>
           </ul>
         </div>
       </div>
@@ -1051,6 +1183,60 @@ p.subhead:first-child { margin-top: 0; }
     </div>
   </section>
 
+  <!-- 09 — invited talk -->
+  <section class="sec" id="talk">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div class="hd"><span class="hd__num">09</span><h2 class="hd__t">Invited talk</h2></div>
+        <div class="hd hd--fa"><h2 class="hd__t" lang="fa" dir="rtl">سخنرانی</h2></div>
+      </div>
+      <div class="sec__body reveal">
+        <div class="col col--en" lang="en">
+          <p class="talk__kicker">Language teaching · Artificial intelligence</p>
+          <h3 class="talk__title">Learning English with the help of artificial intelligence</h3>
+          <p class="talk__when"><span>16 Aban 1405 · 7 November 2026</span><span>Faculty of Humanities, Sadjad University of Mashhad</span></p>
+          <div class="talk__body">
+            <p>The Faculty of Humanities at Sadjad University of Mashhad invited me to lead a session on learning English with artificial intelligence — a practical walk through how a learner can put AI-based tools to work along their own study path, and where purposeful use of them ends and passive dependence begins.</p>
+            <p>Students were introduced to newer ways of learning: how AI can support language skills and self-study, where it fits into everyday practice, and how to keep it a tool for learning rather than a replacement for the work. The session closed with questions and an open discussion about the role of AI in learning English.</p>
+          </div>
+          <p class="talk__link"><a href="https://www.sadjad.ac.ir/news/%D8%A8%D8%B1%DA%AF%D8%B2%D8%A7%D8%B1%DB%8C-%D9%86%D8%B4%D8%B3%D8%AA-%C2%AB%DB%8C%D8%A7%D8%AF%DA%AF%DB%8C%D8%B1%DB%8C-%D8%B2%D8%A8%D8%A7%D9%86-%D8%A7%D9%86%DA%AF%D9%84%DB%8C%D8%B3%DB%8C-%D8%A8%D8%A7-%DA%A9%D9%85%DA%A9-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C%C2%BB-%D8%AF%D8%B1-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%B3%D8%AC%D8%A7%D8%AF" target="_blank" rel="noopener">Read the university’s report <span>↗</span></a></p>
+        </div>
+        <div class="col col--fa" lang="fa" dir="rtl">
+          <p class="talk__kicker">آموزش زبان · هوش مصنوعی</p>
+          <h3 class="talk__title">یادگیری زبان انگلیسی با کمک هوش مصنوعی</h3>
+          <p class="talk__when"><span>۱۶ آبان ۱۴۰۵ · ۷ نوامبر ۲۰۲۶</span><span>دانشکدهٔ علوم انسانی، دانشگاه سجاد مشهد</span></p>
+          <div class="talk__body">
+            <p>دانشکدهٔ علوم انسانی دانشگاه سجاد از من خواست تا نشستی دربارهٔ یادگیری زبان انگلیسی با کمک هوش مصنوعی برگزار کنم؛ نشستی عملی دربارهٔ اینکه یک زبان‌آموز چطور می‌تواند ابزارهای هوش مصنوعی را در مسیر یادگیری خودش به کار بگیرد و استفادهٔ هدفمند از این ابزارها چه تفاوتی با واگذاشتن کار به آن‌ها دارد.</p>
+            <p>در این نشست دانشجویان با شیوه‌های تازهٔ یادگیری آشنا شدند: اینکه هوش مصنوعی چگونه می‌تواند مهارت‌های زبانی و خودآموزی را تقویت کند، کجای تمرین روزانه جا می‌گیرد و چطور می‌شود آن را ابزاری برای یادگیری نگه داشت، نه جانشینی برای خودِ کار. بخش پایانی به پرسش و پاسخ و تبادل نظر دربارهٔ نقش هوش مصنوعی در یادگیری زبان گذشت.</p>
+          </div>
+          <p class="talk__link"><a href="https://www.sadjad.ac.ir/news/%D8%A8%D8%B1%DA%AF%D8%B2%D8%A7%D8%B1%DB%8C-%D9%86%D8%B4%D8%B3%D8%AA-%C2%AB%DB%8C%D8%A7%D8%AF%DA%AF%DB%8C%D8%B1%DB%8C-%D8%B2%D8%A8%D8%A7%D9%86-%D8%A7%D9%86%DA%AF%D9%84%DB%8C%D8%B3%DB%8C-%D8%A8%D8%A7-%DA%A9%D9%85%DA%A9-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C%C2%BB-%D8%AF%D8%B1-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%B3%D8%AC%D8%A7%D8%AF" target="_blank" rel="noopener">گزارش دانشگاه سجاد <span>↗</span></a></p>
+        </div>
+      </div>
+      <div class="gallery reveal">
+        <figure class="shot gallery__wide">
+          <a class="shot__frame" href="assets/talk-session.jpg" data-lightbox>
+            <img src="assets/talk-session.jpg" width="1280" height="853" loading="lazy" alt="Mehrdad Mohajerpour speaking to a full hall at Sadjad University" />
+          </a>
+          <figcaption>The session in the Faculty of Humanities hall <span class="fa" lang="fa" dir="rtl">نشست در سالن دانشکدهٔ علوم انسانی</span></figcaption>
+        </figure>
+        <div class="gallery__pair">
+          <figure class="shot">
+            <a class="shot__frame" href="assets/talk-slide.jpg" data-lightbox>
+              <img src="assets/talk-slide.jpg" width="1280" height="853" loading="lazy" alt="The speaker and colleagues in front of the closing slide" />
+            </a>
+            <figcaption>With colleagues in front of the closing slide <span class="fa" lang="fa" dir="rtl">در کنار همکاران، مقابل اسلاید پایانی</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot__frame" href="assets/talk-certificate.jpg" data-lightbox>
+              <img src="assets/talk-certificate.jpg" width="1280" height="853" loading="lazy" alt="Receiving the university's certificate of appreciation" />
+            </a>
+            <figcaption>Receiving the university’s certificate of appreciation <span class="fa" lang="fa" dir="rtl">دریافت گواهی تقدیر دانشگاه</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="foot">
@@ -1076,6 +1262,12 @@ p.subhead:first-child { margin-top: 0; }
 </footer>
 
 
+<dialog class="lb" id="lightbox" aria-label="Photo viewer">
+  <button class="lb__close" type="button" aria-label="Close the photo">Close</button>
+  <img class="lb__img" alt="" />
+  <p class="lb__cap"></p>
+</dialog>
+
 <script>
 (() => {
   'use strict';
@@ -1098,6 +1290,26 @@ p.subhead:first-child { margin-top: 0; }
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
     reveals.forEach((el) => io.observe(el));
+  }
+
+  // photo lightbox
+  const lb = document.getElementById('lightbox');
+  if (lb && typeof lb.showModal === 'function') {
+    const lbImg = lb.querySelector('.lb__img');
+    const lbCap = lb.querySelector('.lb__cap');
+    document.querySelectorAll('[data-lightbox]').forEach((link) =>
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const img = link.querySelector('img');
+        lbImg.src = link.getAttribute('href');
+        lbImg.alt = img ? img.alt : '';
+        const cap = link.closest('.shot') ? link.closest('.shot').querySelector('figcaption') : null;
+        lbCap.innerHTML = cap ? cap.innerHTML : '';
+        lb.showModal();
+      }));
+    lb.querySelector('.lb__close').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('close', () => { lbImg.removeAttribute('src'); lbCap.textContent = ''; });
   }
 
   // section rail: appears once the cover scrolls away
